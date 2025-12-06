@@ -1,0 +1,148 @@
+I am contacting you to develop a fully native iOS mobile application (iPhone / iPad) — a social “party game” centered around short-form videos (TikTok / Reels / Shorts). The goal is to deliver a complete functional MVP tested via TestFlight, followed by an App-Store-ready build (including all metadata, privacy labels, and compliance items) ready for submission. I want you to handle everything in a single mission: design, development (client + backend), moderation, security, documentation, and support for App Store submission (including adjustments required for TikTok developer review if applicable).
+Product Context (1 sentence):
+This is a party game application: players in the same physical room (or remote) start a game session; the app displays short videos selected either via user upload or via TikTok integration for users who consent, and participants must guess actions such as “who liked / posted / shared / commented this video.” The interface must be simple, social, fun, and built for fast rounds.
+Project Objectives (Mandatory Deliverables)
+Native iOS MVP delivered via TestFlight:
+Multi-player local interactions (PIN room + WebSocket), responsive iPhone/iPad UI/UX, animations, scoring system.
+Production-ready backend:
+REST/GraphQL API, OAuth2 authentication, webhooks, PostgreSQL storage, Redis cache, deployment (Kubernetes or managed cloud), CI/CD, monitoring & alerting.
+TikTok integration:
+TikTok Login Kit (OAuth), Display API (authorized video retrieval), Research/Data Portability endpoints to fetch liked_videos when allowed by scope and explicit user consent. Implement all flows required for TikTok developer review.
+Security & compliance:
+Token storage in Keychain, HTTPS everywhere, at-rest encryption, data retention policy, GDPR endpoints (export/delete), consent management, full App Privacy Label, abuse-prevention mechanisms, reporting tools.
+App Store submission package:
+Screenshots, FR/EN descriptions, privacy nutrition labels, reviewer notes (permission explanations), provisioning profiles, code signing setup, and support during App Store review. Full compliance with Apple App Store Review Guidelines.
+Documentation:
+Architecture documentation, OpenAPI spec, runbook, installation guide, infra scripts, and a complete pre-production checklist including TikTok review preparation.
+Technologies & Constraints (Mandatory)
+iOS Client
+Swift 5.x and SwiftUI (preferred for rapid iteration).
+Fully compatible with the latest Apple-recommended Xcode & iOS SDK versions for App Store submission.
+Use Combine or async/await when appropriate.
+Adaptive UI for iPhone and iPad.
+Backend
+Node.js / TypeScript (or Go), PostgreSQL, Redis.
+REST (OpenAPI) or GraphQL API.
+Real-time sessions via WebSocket (socket.io or uWebSockets).
+Docker + Kubernetes (or serverless alternative).
+GitHub Actions CI.
+Auth & Tokens
+OAuth2 Authorization Code Flow + PKCE for TikTok Login Kit.
+Access and refresh tokens stored encrypted on the backend; minimal token storage on client using Keychain.
+Refresh token rotation flow.
+Respect all TikTok scopes required for v2 endpoints.
+Push Notifications
+APNs integration (opt-in via UNUserNotificationCenter).
+Backend provider for notifications (game invites, round status).
+Comply with Apple rules for permission prompts; avoid excessive prompting.
+Privacy
+Minimal data collection.
+Explicit user consent for all data access.
+Dashboard for revoking TikTok access and deleting account data.
+GDPR/CNIL-compliant /export-data and /delete-data endpoints.
+TikTok Integration — Detailed Requirements (Strict Implementation)
+Features to implement:
+Login using TikTok Login Kit for iOS.
+Fetching/playing videos using Display API (video.list, user.info.basic).
+Fetching only the user’s liked videos when the user grants research.data.basic scope OR via the Data Portability API when applicable.
+Provide manual upload fallback when scopes are not granted.
+Full compliance with TikTok Developer Terms and preparation for developer review.
+Scopes & endpoints:
+List all required scopes (e.g., user.info.basic, video.list, research.data.basic), provide a clean UX explaining them, and implement proper opt-in screens.
+Backend-side token storage and refresh logic are mandatory.
+Data Portability (EEA/UK):
+Implement the full Data Portability authorization flow if the app targets users in Europe or the UK. Handle one-time or recurring data export access according to TikTok's guidelines.
+Embeds & caching:
+Use TikTok Display API embeds where possible.
+Cache thumbnails and metadata (short TTL).
+Always show proper creator attribution as required by TikTok.
+UX / Screens & Flows (Detailed — Deliver in Figma + iOS Components)
+Key Screens
+Onboarding (permissions + username creation)
+Home / Create Room
+Join Room (PIN / QR)
+Lobby (player list)
+Round screen (anonymized video playback)
+Vote screen (select player)
+Reveal screen (score animation)
+Scoreboard + sharing
+Profile (connect TikTok, manage consents)
+Settings (privacy / delete account)
+Permissions Flow
+Always show a custom explanation screen before the iOS system popup (Notifications, Microphone, Camera for uploads).
+Request ATT tracking only if strictly necessary; justify tradeoffs.
+Follow Apple HIG for wording/timing.
+Game Modes
+MVP:
+(A) User-submitted video mode
+(B) Public videos mode (host chooses short videos)
+(C) TikTok opt-in mode (videos/likes only from consenting users)
+Version 1 Add-ons:
+“Who liked / commented / reposted,” anonymous reveals, powerups, timed rounds, team mode, Chromecast/AppleTV support.
+Accessibility
+Dynamic Type
+VoiceOver labels
+WCAG-compliant contrast
+Moderation & Content Safety
+Automatic ML-based filtering for NSFW/violent/offensive content.
+User reporting and manual moderation dashboard.
+Rate limits, abuse detection, anti-bot controls for room creation/voting.
+Minimal sensitive logging.
+Retention policy (e.g. chat logs 90 days, video cache 14 days). Allow configurable retention.
+Testing / Quality / Performance
+Unit tests (client & server), OAuth integration tests, end-to-end game flow tests.
+Load testing for at least 1000 concurrent rooms.
+TestFlight distribution with minimum 50 beta testers.
+Full App Store prerelease checklist completion.
+Observability / Analytics
+Funnel analytics (Mixpanel/Amplitude).
+Error tracking (Sentry).
+Centralized logs (ELK or managed).
+Infra monitoring (Prometheus/Grafana or managed alternative).
+CI / CD / Release Process
+Git workflow with branch protections.
+Automated tests via CI.
+Automatic build pipelines for iOS (macOS runners).
+Automatic TestFlight uploads on release branch merges.
+Provide code-signing documentation and Fastlane recommended scripts.
+App Store Compliance & Delivery
+Provide the App Privacy manifest (nutrition labels).
+Provide hosted privacy policy.
+Prepare reviewer notes (explaining TikTok scopes and data usage).
+Strict adherence to App Store Review Guidelines.
+Avoid prohibited behaviors (e.g., unconsented data exposure).
+Describe exactly which app features require personal data and why.
+Contractual Requirements / Proposal Expectations
+Fixed price for MVP + App-Store-ready delivery (TestFlight + submission).
+Breakdown required: UX design (Figma), iOS frontend, backend infrastructure, TikTok integration, testing, documentation, post-submission support.
+Provide realistic completion timeline.
+Final deliverables must include:
+client repo, server repo, infra-as-code, OpenAPI spec, Figma files, TikTok test accounts, App Store submission guide, privacy policy, and staging environment access.
+Warranty: 1-month bugfix period after launch.
+If you offer hosting, include SLA uptime.
+Acceptance Criteria (QA)
+App builds and runs on iPhone 14+ and iPad using the required iOS SDK for the submission date.
+TestFlight build allows testers to create/join rooms, complete 3 rounds, and authenticate via TikTok Login Kit with video/like access when scopes are allowed.
+GDPR export/delete endpoints fully functional.
+Entire App Store checklist passed (privacy labels, screenshots, provisioning, metadata).
+Optional Add-Ons (Separate Pricing)
+Android / Flutter port
+Chromecast / AppleTV / Big-screen mode
+Brandable UI theme packs
+Paid game rooms
+Ad integration (AdMob / ironSource) with full Apple compliance
+Final Requested Proposal
+Please send one complete proposal that includes:
+detailed quote
+timeline
+milestones (design / alpha / beta / release)
+client-side requirements (Apple Dev account, TikTok Dev account, domain, certificates)
+list of required assets (text, logos, samples)
+list of TikTok scopes you will request
+fallback strategy if TikTok denies certain scopes (e.g., manual upload mode)
+Official References (Must Be Followed Strictly)
+TikTok Data Portability API documentation (EEA/UK).
+TikTok Display API (video.list, user.info.basic).
+TikTok Research API (liked_videos with research.data.basic).
+TikTok Login Kit overview (iOS/Android/Web).
+Apple App Store Review Guidelines, privacy labels, permission rules.
